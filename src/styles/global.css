@@ -98,12 +98,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(10.5rem, 19vw, 12.5rem);
-  align-items: center;
-  column-gap: clamp(1.5rem, 4.5vw, 3.75rem);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "heading portrait" "description portrait";
+  align-items: start;
+  gap: 1rem clamp(1.5rem, 4.5vw, 3.75rem);
   padding-block: clamp(1.85rem, 3.7vw, 3.25rem) clamp(1.7rem, 3.25vw, 2.75rem);
 }
-.hero-copy { align-self: start; display: grid; gap: 1rem; }
 .hero-heading {
+  grid-area: heading;
   display: grid;
   grid-template-columns: max-content auto;
   grid-template-areas: "name links" "role role";
@@ -111,7 +113,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: start;
   gap: .32rem 1.25rem;
 }
-.hero-aside { padding-top: .75rem; transform: translateY(.4rem); }
+.hero-aside { grid-area: portrait; align-self: center; padding-top: .75rem; transform: translateY(.4rem); }
 .hero-portrait {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -139,7 +141,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-align: center;
   text-wrap: balance;
 }
-.bio { max-width: 62ch; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.125rem); }
+.bio { grid-area: description; max-width: 62ch; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.125rem); }
 .bio p + p { margin-top: .65rem; }
 .bio strong { color: var(--ink); }
 .bio a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
@@ -386,22 +388,25 @@ ul { margin: 0; padding: 0; list-style: none; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: .35rem .9rem; }
   .theme-toggle { grid-column: 2; grid-row: 1; }
   .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 28vw, 8rem);
-    grid-template-areas: "heading portrait" "description description";
-    gap: .85rem clamp(.75rem, 3vw, 1.25rem);
+    display: flow-root;
     padding-block: 1.85rem 1.65rem;
   }
-  .hero-copy { display: contents; }
   .hero-heading {
-    grid-area: heading;
-    align-self: start;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "name" "role" "links";
     row-gap: .5rem;
+    margin-bottom: .85rem;
   }
-  .hero-aside { grid-area: portrait; }
+  .hero-aside {
+    float: right;
+    width: clamp(6.5rem, 28vw, 8rem);
+    margin-inline-start: clamp(.75rem, 3vw, 1.25rem);
+    margin-bottom: .35rem;
+    padding-top: 0;
+    transform: none;
+  }
   .hero-address { font-size: .75rem; }
-  .hero .bio { grid-area: description; }
+  .hero .bio { max-width: none; }
   .hero h1 { font-size: clamp(2rem, 7vw, 2.7rem); }
   .hero-portrait { border-radius: .7rem; }
   .home-section { grid-template-columns: minmax(0, 1fr); }
